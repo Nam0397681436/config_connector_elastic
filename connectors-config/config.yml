@@ -1,0 +1,10 @@
+connectors:
+- api_key: ''
+  connector_id: connector-mssql-api-03
+  service_type: mssql
+- api_key: ''
+  connector_id: connector-mssql-01
+  service_type: mssql
+elasticsearch:
+  api_key: ''
+  host: http://es01:9200

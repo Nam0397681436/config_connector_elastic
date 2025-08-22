@@ -1,0 +1,9 @@
+curl -X POST "http://localhost:9200/_connector/_sync_job" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "id": "connector-mssql-01",
+       "job_type": "full",
+       "trigger_method": "on_demand"
+     }'
+
+

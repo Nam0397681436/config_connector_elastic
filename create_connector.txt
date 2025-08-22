@@ -1,0 +1,33 @@
+curl.exe -X PUT "http://localhost:9200/_connector/mssql-connector-01" ^
+-H "Content-Type: application/json" ^
+-d "{
+  \"index_name\": \"mssql_index_one\",
+  \"name\": \"mssql connector 01\",
+  \"service_type\": \"mssql\"
+}"
+
+mssql-connector-01: connector_id
+
+- vẽ kiến trúc connector
+- tạo connector
+- config connector from source to elastic
+- lập lịch syncs
+- tạo sync rules
+
+
+curl -X PUT "http://localhost:9200/_connector/jOqcx5gBWh-aytgTrZPF/_configuration" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "values": {
+      "host": "192.168.5.55",
+      "port": 1433,
+      "username": "sa",
+      "password": "123456",
+      "database": "NamCN3",
+      "tables": "ChuyenDi,DanhGia",
+      "schema": "dbo"
+    }
+  }'
+
+-- chay trigger load lai config
+nohup python -c "from connectors.service_cli import main; main(['--action','schedule','--action','sync_content','--action','sync_access_control','--action','cleanup', '-c','/config/config.yml','--log-level','INFO','--filebeat','--uvloop'])" > /dev/null 2>&1 &

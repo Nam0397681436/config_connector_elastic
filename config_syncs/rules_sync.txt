@@ -1,0 +1,43 @@
+-- basic sync rule
+curl -X PUT "http://localhost:9200/_connector/connector-mssql-01/_filtering" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "filtering": [{
+      "domain": "default",
+      "draft": {
+        "advanced_snippet": { "value": {} },
+        "rules": [
+          {
+            "id": "r1",
+            "field": "dbo_danhgia_sosao",
+            "policy": "include",
+            "rule": "equals",
+            "value": 5,
+            "order": 1
+          },
+          {
+            "id": "r2",
+            "field": "dbo_danhgia_khachhangmakh",
+            "policy": "exclude",
+            "rule": ">=",
+            "value": "KH108",
+            "order": 2
+          }
+        ],
+        "validation": { "state": "edited", "errors": [] }
+      },
+      "active": { "advanced_snippet": { "value": {} }, "rules": [], "validation": { "state": "valid", "errors": [] } }
+    }]
+  }'
+
+-- cập nhật trạng thái trước khi validate
+curl -X PUT "http://localhost:9200/_connector/connector-mssql-01/_filtering/_validation" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "validation": { "state": "valid", "errors": [] }
+  }'
+-- kích hoạt bộ lọc cho lần syncs kế tiếp
+curl -X PUT "http://localhost:9200/_connector/connector-mssql-01/_filtering/_activate"
+
+
+-- advance sync rules

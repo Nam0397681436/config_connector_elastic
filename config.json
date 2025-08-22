@@ -1,0 +1,11 @@
+{
+  "values": {
+    "host": "192.168.5.55",
+    "port": 1433,
+    "username": "sa",
+    "password": "123456",
+    "database": "NamCN3",
+    "tables": "ChuyenDi,DanhGia",
+    "schema": "dbo"
+  }
+}
